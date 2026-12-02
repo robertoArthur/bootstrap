@@ -12,10 +12,11 @@
     <style>
  
   .container{
-   gap: 20px;
-   display: flex;
-    display: flex;
-    justify-content: flex-start;
+   gap: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
   }
   .org input{
     display: flex;
@@ -37,12 +38,13 @@ margin: 30px;
 
 }
 .card{
+  width: 48%;                
+  max-width: 500px;
+  height: auto;           
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
 
-width: 500px;
-height: 500px;
-background-color:  transparent;
-border: none;
-box-shadow: none;
 }
 body {
   background-image: url("imgs/london.avif");
@@ -90,6 +92,18 @@ button.btn.btn-warning{
    align-items: center;
 }
 
+.meu{
+  width: 48%;               
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 22px; 
+}
+.meu img{
+  width: 200px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
 
 
 
@@ -101,12 +115,13 @@ button.btn.btn-warning{
   
 </header>
 <body>
-    <div class="container">
+    <div class="container mt-5">
         <div class="card">
             <h2>Cadastro</h2>
              <div class="shadow p-3 mb-5 bg-body-tertiary rounded">   <p>Preencha os campos abaixo para se cadastrar.</p></div>
-           
+            <form id="dados">
             <div class="org">
+              
               <div class="input-group mb-3">
    <span class="input-group-text" id="basic-addon1"><i class="fa-solid fa-circle-user"></i></span>
   <input type="text" class="form-control" id="nome" placeholder="Nome completo" aria-label="Nome completo" aria-describedby="basic-addon1" required>
@@ -127,16 +142,26 @@ button.btn.btn-warning{
 <div class="fdp">
   <button type="submit" onclick="cadastrar()" class="btn btn-warning">CADASTRO</button>
   </div>
+  </form>
+  
   
   <div id="mensagem"></div>
            </div>
 
         </div>
+        <div class="col-md-6">
+    <div class="meu">
+      <img src="./imgs/girasol.jpg">
+      <img src="./imgs/uk.jpg">
+      <img src="./imgs/lindo.webp">
+      <img src="./imgs/like.jpeg">
+    </div>
+  </div>
     </div>
     
     <footer>
       <div class="fim">
-<p><i class="fa-sharp fa-regular fa-copyright"></i> 2026 NovaTech - Todos os direitos reservados | Contato: novatech@gmail.com.br <i class="fa-solid fa-envelope"></i></p>
+<p><i class="fa-sharp fa-regular fa-copyright"></i> 2026 La Fleur - Todos os direitos reservados | Contato: lafleur@gmail.com.br <i class="fa-solid fa-envelope"></i></p>
 </div>
 
 </footer>
@@ -162,7 +187,7 @@ button.btn.btn-warning{
     localStorage.setItem("usuario", JSON.stringify(usuario));
     alert("Salvo com sucesso!");
     const aviso = document.getElementById("mensagem");
-    aviso.innerHTML =  '<H2 style="color: white;"> Salvo com sucesso! </H2>';
+    aviso.innerHTML =  '<H2 style="color: white;"> Cadastrado com sucesso! </H2>';
  
 
 
